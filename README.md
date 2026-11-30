@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VarsityOffer: coach database (v1)
 
-## Getting Started
+Searchable NCAA D1/D2 coach database. Men's soccer first, 25 programs, hand-collected from official athletics pages on 2026-11-30.
 
-First, run the development server:
+Stack (per the Build Plan): Next.js on Vercel, Supabase (Postgres).
+
+## Run it locally (no accounts needed)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+With no Supabase keys set, the app reads the bundled seed in `src/data/seed.json`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Connect Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a free Supabase project.
+2. In the SQL editor, run `supabase/migrations/0001_coach_database.sql`, then `supabase/seed.sql`.
+3. Copy `.env.example` to `.env.local` and fill in the project URL and anon key.
+4. `npm run dev`. The app now reads from Supabase.
 
-## Learn More
+After editing `src/data/seed.json`, regenerate the seed with `node scripts/build-seed.mjs`.
 
-To learn more about Next.js, take a look at the following resources:
+## Data rules (enforced in code and schema)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Official athletics, conference and school news pages only. No aggregator or competitor data.
+- Institutional emails only. The database rejects common personal domains (Gmail, Yahoo, etc.).
+- Volunteer and support staff are left out.
+- Every program has `last_checked` and `verified_by` (machine or human). The freshness badge reads Fresh (30 days or less), Check soon (31 to 90), Stale (over 90).
+- Records are never deleted; programs and coaches are marked inactive.
+- Row level security: public read, writes only with the service role.
+- No athlete or family data lives in these tables.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Not built yet
 
-## Deploy on Vercel
+Automated collection (blocked on a legal review of site terms), rosters (needs a privacy review), basketball and football, accounts, outreach, payments, NIL hub.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Layout
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/page.tsx`: search and filter directory
+- `src/app/programs/[id]/page.tsx`: program detail (staff, how to reach, staff changes)
+- `src/lib/data.ts`: data layer (Supabase or seed fallback)
+- `supabase/`: schema and generated seed

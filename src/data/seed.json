@@ -1,0 +1,1055 @@
+{
+"checked": "2026-11-30",
+"programs": [
+{
+"id": "fiu",
+"school": "FIU",
+"div": "D1",
+"conf": "American",
+"city": "Miami",
+"state": "FL",
+"rec": "7-5-5",
+"conf_rec": "2-2-4",
+"rec_src": "https://theamerican.org/standings.aspx?path=msoc",
+"staff_url": "https://fiusports.com/sports/mens-soccer/coaches",
+"questionnaire": "https://college.jumpforward.com/questionnaire.aspx?iid=376&sportid=21",
+"camp": "",
+"changes": "",
+"notes": "",
+"coaches": [
+[
+"Kyle Russell",
+"Head Coach",
+"krussell@fiu.edu",
+""
+],
+[
+"Dannie Merida",
+"Associate Head Coach",
+"dmerida@fiu.edu",
+""
+],
+[
+"Matteo Gasperoni",
+"Assistant Coach",
+"mgaspero@fiu.edu",
+""
+],
+[
+"Giuseppe Weller",
+"Volunteer Goalkeeper Coach",
+"",
+""
+]
+]
+},
+{
+"id": "fau",
+"school": "Florida Atlantic (FAU)",
+"div": "D1",
+"conf": "American",
+"city": "Boca Raton",
+"state": "FL",
+"rec": "6-3-7",
+"conf_rec": "3-2-3",
+"rec_src": "https://theamerican.org/standings.aspx?path=msoc",
+"staff_url": "https://fausports.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "https://fausoccercamp.com/?path=msoc",
+"changes": "2026-08-10: Lucas Champenois hired as assistant, replacing Tom Harman (left after seven seasons). https://fausports.com/news/2026/8/10/mens-soccer-mens-soccer-announces-staff-changes-ahead-of-2026-season",
+"notes": "",
+"coaches": [
+[
+"Joey Worthen",
+"Head Coach",
+"worthenj@fau.edu",
+""
+],
+[
+"Rob Tomlin",
+"Assistant Coach",
+"rtomlin2025@fau.edu",
+""
+],
+[
+"Lucas Champenois",
+"Assistant Coach",
+"lchampenois@fau.edu",
+""
+],
+[
+"Brad Shore",
+"Assistant Coach",
+"bshore2014@fau.edu",
+""
+]
+]
+},
+{
+"id": "usf",
+"school": "South Florida (USF)",
+"div": "D1",
+"conf": "American",
+"city": "Tampa",
+"state": "FL",
+"rec": "2-12-3",
+"conf_rec": "0-6-2",
+"rec_src": "https://theamerican.org/standings.aspx?path=msoc",
+"staff_url": "https://gousfbulls.com/sports/mens-soccer/coaches",
+"questionnaire": "http://college.jumpforward.com/questionnaire.aspx?iid=1625&sportid=21",
+"camp": "http://www.usfsoccercamps.com",
+"changes": "2025-12-10: George Kiefer named head coach (returning; led USF 2002-2016), after Bob Butehorn retired. https://gousfbulls.com/news/2025/12/10/george-kiefer-returns-to-lead-usf-mens-soccer",
+"notes": "Two coaches list only the shared team inbox. An old coach page still shows the retired head coach: proof that single-page checks go stale.",
+"coaches": [
+[
+"George Kiefer",
+"Head Coach",
+"gkiefer@usf.edu",
+""
+],
+[
+"Joshua Oldroyd",
+"Associate Head Coach",
+"joldroyd@usf.edu",
+""
+],
+[
+"Armanté Marshall",
+"Associate Head Coach",
+"msoccer@usf.edu (team inbox)",
+""
+],
+[
+"AJ Madero",
+"Assistant Coach",
+"msoccer@usf.edu (team inbox)",
+""
+],
+[
+"Kendall Kiefer",
+"Director of Operations",
+"kendallkiefer@usf.edu",
+""
+]
+]
+},
+{
+"id": "ucf",
+"school": "UCF",
+"div": "D1",
+"conf": "Sun Belt",
+"city": "Orlando",
+"state": "FL",
+"rec": "9-5-3",
+"conf_rec": "5-3-1",
+"rec_src": "https://sunbeltsports.org/standings.aspx?path=msoc",
+"staff_url": "https://ucfknights.com/sports/mens-soccer/roster",
+"questionnaire": "https://ucfknights.com/ucf-mens-soccer-student-athlete-questionnaire",
+"camp": "https://ucfsoccercamp.com/?path=msoc",
+"changes": "",
+"notes": "No coach emails published; route through the questionnaire. Austin Nyquist is listed as recruiting coordinator.",
+"coaches": [
+[
+"Scott Calabrese",
+"Head Coach",
+"",
+""
+],
+[
+"Paul Souders",
+"Associate Head Coach",
+"",
+""
+],
+[
+"Austin Nyquist",
+"Assistant Coach / Recruiting Coordinator",
+"",
+""
+],
+[
+"Nick Jaramillo",
+"Assistant Coach / Goalkeepers",
+"",
+""
+]
+]
+},
+{
+"id": "fgcu",
+"school": "Florida Gulf Coast (FGCU)",
+"div": "D1",
+"conf": "ASUN",
+"city": "Fort Myers",
+"state": "FL",
+"rec": "5-7-4",
+"conf_rec": "1-4-3",
+"rec_src": "https://asunsports.org/sports/msoc/2022-23/standings",
+"staff_url": "https://fgcuathletics.com/coaches.aspx?path=msoc",
+"questionnaire": "",
+"camp": "",
+"changes": "2026-04-08: Austin Gorman added as assistant coach. https://fgcuathletics.com/news/2026/4/8/mens-soccer-twelvetrees-adds-gorman-to-staff.aspx",
+"notes": "Staff page still labelled 2025 and does not list Austin Gorman: page is stale.",
+"coaches": [
+[
+"Oliver Twelvetrees",
+"Head Coach",
+"",
+""
+],
+[
+"Owen McCorkle",
+"Associate Head Coach",
+"omccorkle@fgcu.edu",
+""
+],
+[
+"Guillermo Laguna",
+"Assistant Coach",
+"glaguna@fgcu.edu",
+""
+],
+[
+"Gustavo Vasconcelos",
+"Assistant Coach",
+"gvasconcelos@fgcu.edu",
+""
+],
+[
+"Austin Gorman",
+"Assistant Coach (per Apr 2026 news, not on staff page)",
+"",
+""
+]
+]
+},
+{
+"id": "stetson",
+"school": "Stetson",
+"div": "D1",
+"conf": "ASUN",
+"city": "DeLand",
+"state": "FL",
+"rec": "6-9-3",
+"conf_rec": "3-4-1",
+"rec_src": "https://asunsports.org/sports/msoc/2022-23/standings",
+"staff_url": "https://gohatters.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "https://www.hattersoccercamps.com/",
+"changes": "2026-06-16: Nic Fischer added as goalkeeper coach. https://gohatters.com/news/2026/6/16/mens-soccer-announces-addition-of-nic-fischer-as-goalkeeper-coach.aspx",
+"notes": "",
+"coaches": [
+[
+"Emmett Rutkowski",
+"Head Coach",
+"erutkowski@stetson.edu",
+"(386) 822-8123"
+],
+[
+"Eduardo Jimenez",
+"Assistant Coach",
+"efjimenez@stetson.edu",
+""
+],
+[
+"Andres Rodriguez",
+"Assistant Coach",
+"",
+""
+],
+[
+"Nic Fischer",
+"Assistant Coach (Goalkeepers)",
+"nfischer1@stetson.edu",
+""
+]
+]
+},
+{
+"id": "lynn",
+"school": "Lynn",
+"div": "D2",
+"conf": "Sunshine State",
+"city": "Boca Raton",
+"state": "FL",
+"rec": "9-4-6",
+"conf_rec": "4-3-3",
+"rec_src": "https://sunshinestateconference.com/standings.aspx?path=msoc",
+"staff_url": "https://lynnfightingknights.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "",
+"changes": "",
+"notes": "",
+"coaches": [
+[
+"John Rootes",
+"Head Coach",
+"jrootes@lynn.edu",
+"(561) 237-7245"
+],
+[
+"Anthony Desperito",
+"Assistant Coach",
+"adesperito@lynn.edu",
+"(561) 237-7103"
+]
+]
+},
+{
+"id": "pba",
+"school": "Palm Beach Atlantic",
+"div": "D2",
+"conf": "Sunshine State",
+"city": "West Palm Beach",
+"state": "FL",
+"rec": "6-6-5",
+"conf_rec": "4-4-2",
+"rec_src": "https://sunshinestateconference.com/standings.aspx?path=msoc",
+"staff_url": "https://pbasailfish.com/sports/mens-soccer/coaches",
+"questionnaire": "https://pbasailfish.com/sports/2017/6/29/recruit-questionnaire-homepage.aspx",
+"camp": "",
+"changes": "2026-06-26: Leo Jean-Jacques promoted to full-time assistant. https://pbasailfish.com/news/2026/6/26/jean-jacques-promoted-to-full-time-mens-soccer-assistant-coach.aspx",
+"notes": "",
+"coaches": [
+[
+"Lucas Martorana",
+"Head Coach",
+"lucas_martorana@pba.edu",
+"561-803-2530"
+],
+[
+"Leo Jean-Jacques",
+"Assistant Coach",
+"leonard_jean-jacques@pba.edu",
+"561-803-2563"
+],
+[
+"Jake Strachan",
+"Assistant Coach",
+"jake_strachan@pba.edu",
+""
+],
+[
+"Chuck Maddox",
+"Assistant Coach",
+"chuck_maddox@pba.edu",
+""
+],
+[
+"Giulio Bregu",
+"Assistant Coach",
+"giulio_bregu@pba.edu",
+""
+],
+[
+"Matteo Scarduzio",
+"Goalkeeper Coach",
+"matteo_scarduzio@pba.edu",
+""
+]
+]
+},
+{
+"id": "barry",
+"school": "Barry",
+"div": "D2",
+"conf": "Sunshine State",
+"city": "Miami Shores",
+"state": "FL",
+"rec": "6-7-2",
+"conf_rec": "5-4-1",
+"rec_src": "https://sunshinestateconference.com/standings.aspx?path=msoc",
+"staff_url": "https://gobarrybucs.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "",
+"changes": "2026-08-14: Juan Pablo Correa named assistant coach. https://gobarrybucs.com/news/2026/8/14/correa-named-mens-soccer-assistant.aspx",
+"notes": "Volunteer assistants left out. One volunteer lists a personal Gmail; we never store personal addresses. Keeper coach's name and email spelling differ (Wulf vs wulff).",
+"coaches": [
+[
+"Petsa Ivanovic",
+"Head Coach",
+"pivanovic@barry.edu",
+"305-899-3560"
+],
+[
+"Juan Pablo Correa",
+"Assistant Coach",
+"jcorrea@barry.edu",
+"305-899-3135"
+],
+[
+"Juan Wulf",
+"Keeper Coach",
+"juan.wulff@mymail.barry.edu (student-type address; check)",
+""
+]
+]
+},
+{
+"id": "nsu",
+"school": "Nova Southeastern",
+"div": "D2",
+"conf": "Sunshine State",
+"city": "Fort Lauderdale",
+"state": "FL",
+"rec": "2-10-1",
+"conf_rec": "1-8-1",
+"rec_src": "https://sunshinestateconference.com/standings.aspx?path=msoc",
+"staff_url": "https://nsusharks.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "",
+"changes": "2025-01-10: Matt McArthur promoted to head coach. https://nsusharks.com/news/2025/1/10/matt-mcarthur-promoted-to-head-mens-soccer-coach.aspx",
+"notes": "",
+"coaches": [
+[
+"Matt McArthur",
+"Head Coach",
+"mmcarthu@nova.edu",
+""
+],
+[
+"Manuel Perez",
+"Assistant Coach",
+"mperezba@nova.edu",
+""
+],
+[
+"Liam Healy",
+"Graduate Assistant",
+"",
+""
+]
+]
+},
+{
+"id": "tampa",
+"school": "Tampa",
+"div": "D2",
+"conf": "Sunshine State",
+"city": "Tampa",
+"state": "FL",
+"rec": "6-7-4",
+"conf_rec": "4-4-2",
+"rec_src": "https://sunshinestateconference.com/standings.aspx?path=msoc",
+"staff_url": "https://tampaspartans.prestosports.com/information/directory/index",
+"questionnaire": "",
+"camp": "",
+"changes": "",
+"notes": "Uses a different site platform (PrestoSports, not Sidearm), so a scraper needs a second parser. Keith Fulk appears on the 2026-27 coach page but not in the directory.",
+"coaches": [
+[
+"Adrian Bush",
+"Head Coach",
+"abush@ut.edu",
+"(813) 257-3407"
+],
+[
+"Maurice Loregnard",
+"Associate Head Coach",
+"mloregnard@ut.edu",
+"(813) 257-3184"
+],
+[
+"Keith Fulk",
+"Assistant Coach",
+"wkfulk@ut.edu",
+""
+],
+[
+"Michael Diaz",
+"Assistant Coach, Goalkeepers",
+"",
+""
+]
+]
+},
+{
+"id": "fit",
+"school": "Florida Tech",
+"div": "D2",
+"conf": "Sunshine State",
+"city": "Melbourne",
+"state": "FL",
+"rec": "9-4-4",
+"conf_rec": "7-1-2",
+"rec_src": "https://sunshinestateconference.com/standings.aspx?path=msoc",
+"staff_url": "https://floridatechsports.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "https://www.fit.edu/camps/",
+"changes": "",
+"notes": "",
+"coaches": [
+[
+"Nick Robinson",
+"Head Coach",
+"nrobinson@fit.edu",
+"(321) 674-8064"
+],
+[
+"Robin Chan",
+"Associate Head Coach",
+"rchan@fit.edu",
+"(321) 674-8064"
+],
+[
+"Armando Loynaz",
+"Assistant Coach",
+"",
+""
+],
+[
+"Martin Peat",
+"Goalkeeper Coach",
+"",
+""
+]
+]
+},
+{
+"id": "erau",
+"school": "Embry-Riddle",
+"div": "D2",
+"conf": "Sunshine State",
+"city": "Daytona Beach",
+"state": "FL",
+"rec": "9-3-5",
+"conf_rec": "5-1-4",
+"rec_src": "https://sunshinestateconference.com/standings.aspx?path=msoc",
+"staff_url": "https://erauathletics.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "https://erauathletics.com/sports/2026/3/2/erau-athletics-camps-clinics.aspx",
+"changes": "",
+"notes": "Camp link is athletics-wide, not soccer-specific. Volunteer assistants left out.",
+"coaches": [
+[
+"David Gregson",
+"Head Coach",
+"gregsond@erau.edu",
+"386-323-5014"
+],
+[
+"Thomas Chameraud",
+"Assistant Coach",
+"chamerat@erau.edu",
+"386-323-5028"
+],
+[
+"Tom Shepherd",
+"Graduate Assistant Coach",
+"shephert@my.erau.edu (student-type address; check)",
+""
+],
+[
+"Salvatore Della Valle",
+"Graduate Assistant Coach",
+"",
+""
+]
+]
+},
+{
+"id": "fsc",
+"school": "Florida Southern",
+"div": "D2",
+"conf": "Sunshine State",
+"city": "Lakeland",
+"state": "FL",
+"rec": "12-4-3",
+"conf_rec": "5-2-3",
+"rec_src": "https://sunshinestateconference.com/standings.aspx?path=msoc",
+"staff_url": "https://fscmocs.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "",
+"changes": "",
+"notes": "One assistant lists a personal Yahoo address; left out by rule.",
+"coaches": [
+[
+"Ashley Holmes",
+"Head Coach",
+"aholmes@flsouthern.edu",
+"863-680-4258"
+],
+[
+"Antony Moore",
+"Associate Head Coach",
+"amoore6@flsouthern.edu",
+"863-680-4592"
+],
+[
+"Pablo Gallo Arias",
+"Assistant Coach",
+"",
+"863-680-4258"
+],
+[
+"Cody Camp",
+"Goalkeeper Coach",
+"",
+""
+]
+]
+},
+{
+"id": "rollins",
+"school": "Rollins",
+"div": "D2",
+"conf": "Sunshine State",
+"city": "Winter Park",
+"state": "FL",
+"rec": "7-7-3",
+"conf_rec": "4-4-2",
+"rec_src": "https://sunshinestateconference.com/standings.aspx?path=msoc",
+"staff_url": "https://rollinssports.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "",
+"changes": "",
+"notes": "Luke Boden is listed as recruiting coordinator.",
+"coaches": [
+[
+"Keith Buckley",
+"Head Coach",
+"kbuckley@rollins.edu",
+"407-646-2513"
+],
+[
+"Luke Boden",
+"Assistant Coach / Recruiting Coordinator",
+"lboden@rollins.edu",
+"407-646-2374"
+],
+[
+"Alex Mathias",
+"Assistant Coach",
+"amathias@rollins.edu",
+""
+],
+[
+"Hayden Smethurst",
+"Graduate Assistant",
+"hsmethurst@rollins.edu",
+""
+]
+]
+},
+{
+"id": "stleo",
+"school": "Saint Leo",
+"div": "D2",
+"conf": "Sunshine State",
+"city": "St. Leo",
+"state": "FL",
+"rec": "7-6-4",
+"conf_rec": "2-5-3",
+"rec_src": "https://sunshinestateconference.com/standings.aspx?path=msoc",
+"staff_url": "https://saintleolions.com/sports/mens-soccer/coaches",
+"questionnaire": "https://saintleolions.com/sports/2017/7/13/recruits-recruitingforms.aspx",
+"camp": "https://www.saintleocamps.com/",
+"changes": "",
+"notes": "",
+"coaches": [
+[
+"Brett Parker",
+"Head Coach",
+"brett.parker@saintleo.edu",
+"(352) 588-8573"
+],
+[
+"Graham Brown",
+"Assistant Coach",
+"graham.brown@saintleo.edu",
+"(352) 588-8843"
+],
+[
+"Vincent Montoya",
+"Graduate Assistant Coach",
+"vincent.montoya@email.saintleo.edu (student-type address; check)",
+"(352) 588-7083"
+],
+[
+"Adam Yousfi",
+"Graduate Assistant Coach",
+"adam.yousfi@email.saintleo.edu (student-type address; check)",
+""
+],
+[
+"Ayoub Boumelala",
+"Graduate Assistant Coach",
+"",
+""
+]
+]
+},
+{
+"id": "eckerd",
+"school": "Eckerd",
+"div": "D2",
+"conf": "Sunshine State",
+"city": "St. Petersburg",
+"state": "FL",
+"rec": "5-10-1",
+"conf_rec": "2-7-1",
+"rec_src": "https://sunshinestateconference.com/standings.aspx?path=msoc",
+"staff_url": "https://eckerdtritons.com/sports/mens-soccer/coaches",
+"questionnaire": "https://eckerdtritons.com/sports/2020/9/2/prospective-student-athlete-form",
+"camp": "https://www.eckerdsportscamps.com",
+"changes": "",
+"notes": "Questionnaire is athletics-wide, not soccer-specific.",
+"coaches": [
+[
+"Joe Ilett",
+"Head Coach",
+"ilettjp1@eckerd.edu",
+"727-864-7852"
+],
+[
+"Kyle Clinton",
+"Assistant Coach",
+"clintonkp@eckerd.edu",
+""
+],
+[
+"Jake Wiffen",
+"Assistant Coach",
+"",
+""
+],
+[
+"Sean Connolly",
+"Assistant Coach",
+"",
+""
+],
+[
+"Travis Ward",
+"Assistant Coach",
+"",
+""
+]
+]
+},
+{
+"id": "unf",
+"school": "North Florida (UNF)",
+"div": "D1",
+"conf": "ASUN",
+"city": "Jacksonville",
+"state": "FL",
+"rec": "13-5-3",
+"conf_rec": "7-0-1",
+"rec_src": "https://asunsports.org/sports/msoc/2022-23/standings",
+"staff_url": "https://unfospreys.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "https://www.unfsoccercamp.com",
+"changes": "",
+"notes": "Head coach lists only the team inbox. Some staff emails are student ID-style addresses.",
+"coaches": [
+[
+"Marlon Montanella",
+"Head Coach",
+"unfmsoccer@unf.edu (team inbox)",
+""
+],
+[
+"Adam Butler",
+"Assistant Coach",
+"adam.butler@unf.edu",
+""
+],
+[
+"Ludvig Rhodin",
+"Assistant Coach",
+"ludvig.rhodin@unf.edu",
+""
+],
+[
+"Lucas Sousa",
+"Assistant Coach",
+"n01688816@unf.edu (student-type address; check)",
+""
+],
+[
+"Luis Tejeda",
+"Director of Player Development and Wellness",
+"luis.tejeda@unf.edu",
+""
+]
+]
+},
+{
+"id": "ju",
+"school": "Jacksonville",
+"div": "D1",
+"conf": "ASUN",
+"city": "Jacksonville",
+"state": "FL",
+"rec": "7-6-2",
+"conf_rec": "2-4-2",
+"rec_src": "https://asunsports.org/sports/msoc/2022-23/standings",
+"staff_url": "https://judolphins.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "https://www.jacksonvillemenssoccer.com",
+"changes": "",
+"notes": "Ivan Barriga is listed here; an older Barry page also lists him, so check for duplicates across programs.",
+"coaches": [
+[
+"Ali Simmons",
+"Head Coach",
+"asimmon17@ju.edu",
+""
+],
+[
+"Josh Moreira",
+"Assistant Coach",
+"jmoreir@ju.edu",
+""
+],
+[
+"Ivan Barriga",
+"Assistant Coach",
+"ibarriga@ju.edu",
+""
+],
+[
+"Natxo Faus",
+"Graduate Assistant",
+"nfaus@ju.edu",
+""
+]
+]
+},
+{
+"id": "hpu",
+"school": "High Point",
+"div": "D1",
+"conf": "Big South (not stated on page; check)",
+"city": "High Point",
+"state": "NC",
+"rec": "10-4-4",
+"conf_rec": "5-1-2",
+"rec_src": "https://highpointpanthers.com/cumestats.aspx?path=msoc",
+"staff_url": "https://highpointpanthers.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "",
+"changes": "",
+"notes": "Record from the team's own stats page; its game log shows a different conference record (5-0-2), so check.",
+"coaches": [
+[
+"Zach Haines",
+"Head Coach",
+"zhaines@highpoint.edu",
+"336-841-4618"
+],
+[
+"Josh Gillon",
+"Associate Head Coach",
+"jgillon@highpoint.edu",
+"336-841-4597"
+],
+[
+"Mason Marcey",
+"Associate Head Coach",
+"mmarcey1@highpoint.edu",
+"336-841-4576"
+],
+[
+"Matthew Strohecker",
+"Director of Operations",
+"mstrohec@highpoint.edu",
+""
+]
+]
+},
+{
+"id": "ccu",
+"school": "Coastal Carolina",
+"div": "D1",
+"conf": "Sun Belt",
+"city": "Conway",
+"state": "SC",
+"rec": "7-7-4",
+"conf_rec": "4-3-2",
+"rec_src": "https://sunbeltsports.org/standings.aspx?path=msoc",
+"staff_url": "https://goccusports.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "https://coastalcarolinamenssoccer.totalcamps.com/",
+"changes": "",
+"notes": "",
+"coaches": [
+[
+"Adam Perron",
+"Head Coach",
+"aperron@coastal.edu",
+""
+],
+[
+"Nick Melville",
+"Assistant Coach",
+"nmelville@coastal.edu",
+""
+],
+[
+"Will Lukowski",
+"Assistant Coach",
+"wlukowski@coastal.edu",
+""
+],
+[
+"Chay Strine",
+"Assistant Coach",
+"cstrine@coastal.edu",
+""
+]
+]
+},
+{
+"id": "gaso",
+"school": "Georgia Southern",
+"div": "D1",
+"conf": "Sun Belt",
+"city": "Statesboro",
+"state": "GA",
+"rec": "6-7-4",
+"conf_rec": "2-5-2",
+"rec_src": "https://sunbeltsports.org/standings.aspx?path=msoc",
+"staff_url": "https://gseagles.com/sports/mens-soccer/coaches",
+"questionnaire": "https://questionnaires.armssoftware.com/350ec954fad8",
+"camp": "https://www.leesquiressoccer.com/",
+"changes": "",
+"notes": "Head coach lists only the team inbox.",
+"coaches": [
+[
+"Lee Squires",
+"Head Coach",
+"gsumenssoccer@georgiasouthern.edu (team inbox)",
+""
+],
+[
+"James Smith",
+"Associate Head Coach",
+"jamessmith@georgiasouthern.edu",
+""
+],
+[
+"Clayton Zelin",
+"Associate Head Coach",
+"rzelin@georgiasouthern.edu",
+""
+],
+[
+"Seán Bohan",
+"Graduate Assistant Goalkeepers Coach",
+"sb47772@georgiasouthern.edu (student-type address; check)",
+""
+]
+]
+},
+{
+"id": "gast",
+"school": "Georgia State",
+"div": "D1",
+"conf": "Sun Belt",
+"city": "Atlanta",
+"state": "GA",
+"rec": "7-9-2",
+"conf_rec": "1-7-1",
+"rec_src": "https://sunbeltsports.org/standings.aspx?path=msoc",
+"staff_url": "https://georgiastatesports.com/sports/mens-soccer/coaches",
+"questionnaire": "",
+"camp": "https://georgiastatesports.com/camps",
+"changes": "",
+"notes": "Camp link is athletics-wide.",
+"coaches": [
+[
+"Brett Surrency",
+"Head Coach",
+"bsurrency@gsu.edu",
+"(404) 413-4002"
+],
+[
+"Daniel Mohsen",
+"Associate Head Coach",
+"dmohsen@gsu.edu",
+"(404) 413-4002"
+],
+[
+"Luke Oesterle",
+"Assistant Coach",
+"loesterle1@gsu.edu",
+"(404) 413-4002"
+]
+]
+},
+{
+"id": "odu",
+"school": "Old Dominion",
+"div": "D1",
+"conf": "Sun Belt",
+"city": "Norfolk",
+"state": "VA",
+"rec": "10-6-1",
+"conf_rec": "2-6-1",
+"rec_src": "https://sunbeltsports.org/standings.aspx?path=msoc",
+"staff_url": "https://odusports.com/staff-directory",
+"questionnaire": "",
+"camp": "",
+"changes": "2026-04-27: Head coach Tennant McVea signed a contract extension. https://odusports.com/news/2026/04/27/mens-soccer-head-coach-tennant-mcvea-puts-pen-to-contract-extension",
+"notes": "Team coaches page would not load; data from the athletics staff directory.",
+"coaches": [
+[
+"Tennant McVea",
+"Head Coach",
+"jmcvea@odu.edu",
+""
+],
+[
+"Nathan Jones",
+"Associate Head Coach / Recruiting Coordinator",
+"n4jones@odu.edu",
+""
+],
+[
+"Josh Spencer",
+"Assistant Coach",
+"jospence@odu.edu",
+""
+]
+]
+},
+{
+"id": "memphis",
+"school": "Memphis",
+"div": "D1",
+"conf": "American",
+"city": "Memphis",
+"state": "TN",
+"rec": "8-5-5",
+"conf_rec": "2-2-4",
+"rec_src": "https://theamerican.org/standings.aspx?path=msoc",
+"staff_url": "https://gotigersgo.com/sports/mens-soccer/coaches",
+"questionnaire": "https://questionnaires.armssoftware.com/07289827bc79",
+"camp": "https://www.richardmulrooneysoccercamp.com/",
+"changes": "",
+"notes": "No head coach email published; use the questionnaire. Assistant email spellings copied exactly as shown (they look unusual).",
+"coaches": [
+[
+"Richard Mulrooney",
+"Head Coach",
+"",
+""
+],
+[
+"Tony McManus",
+"Associate Head Coach",
+"pmcmnus1@memphis.edu",
+""
+],
+[
+"Tom Gorman",
+"Assistant Coach",
+"igorman@memphis.edu",
+""
+]
+]
+}
+]
+}
