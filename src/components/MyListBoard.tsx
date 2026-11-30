@@ -9,7 +9,7 @@ const noop = () => () => {};
 const todayISO = () => new Date().toISOString().slice(0, 10);
 
 const field =
-  "min-h-11 w-full rounded-[10px] border-[1.5px] border-line bg-background px-2.5 text-base focus-visible:outline-3 focus-visible:outline-blue";
+  "mt-1 min-h-11 w-full rounded-xl border border-line bg-background px-3 text-base font-medium focus-visible:outline-2 focus-visible:outline-blue";
 
 function bestContact(p: Program) {
   return p.coaches.find((c) => c.isRecruitingContact && c.email) ?? p.coaches.find((c) => c.email) ?? null;
@@ -32,10 +32,10 @@ function Card({ entry, program, today }: { entry: ListEntry; program: Program; t
   const due = !!(today && entry.followUp && entry.followUp <= today && entry.stage !== "Closed");
   const id = program.id;
   return (
-    <li className={`bg-card border rounded-[14px] p-3.5 ${due ? "border-amber-500" : "border-line"}`}>
+    <li className={`bg-surface border rounded-2xl p-4 shadow-card ${due ? "border-amber-500 ring-2 ring-amber-500/20" : "border-line"}`}>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <Link href={`/programs/${id}`} className="font-extrabold text-lg leading-tight hover:text-blue">
+          <Link href={`/programs/${id}`} className="font-extrabold text-[17px] leading-tight hover:text-blue">
             {program.school}
           </Link>
           <p className="text-muted text-[13px]">
@@ -68,7 +68,7 @@ function Card({ entry, program, today }: { entry: ListEntry; program: Program; t
       </p>
 
       <div className="grid grid-cols-2 gap-2 mt-3">
-        <label className="text-[13px] font-semibold">
+        <label className="text-[12px] font-bold text-muted uppercase tracking-wide">
           Tier
           <select className={field} value={entry.tier ?? ""} onChange={(e) => myList.update(id, { tier: (e.target.value || null) as Tier | null })}>
             <option value="">Not set</option>
@@ -77,7 +77,7 @@ function Card({ entry, program, today }: { entry: ListEntry; program: Program; t
             ))}
           </select>
         </label>
-        <label className="text-[13px] font-semibold">
+        <label className="text-[12px] font-bold text-muted uppercase tracking-wide">
           Stage
           <select className={field} value={entry.stage} onChange={(e) => myList.update(id, { stage: e.target.value as Stage })}>
             {STAGES.map((s) => (
@@ -85,11 +85,11 @@ function Card({ entry, program, today }: { entry: ListEntry; program: Program; t
             ))}
           </select>
         </label>
-        <label className="text-[13px] font-semibold col-span-2">
+        <label className="text-[12px] font-bold text-muted uppercase tracking-wide col-span-2">
           Follow up on {due && <span className="text-amber-700">· due</span>}
           <input type="date" className={field} value={entry.followUp ?? ""} onChange={(e) => myList.update(id, { followUp: e.target.value || null })} />
         </label>
-        <label className="text-[13px] font-semibold col-span-2">
+        <label className="text-[12px] font-bold text-muted uppercase tracking-wide col-span-2">
           Notes
           <textarea
             className={`${field} py-2 min-h-20`}
@@ -119,8 +119,8 @@ export function MyListBoard({ programs }: { programs: Program[] }) {
 
   if (rows.length === 0)
     return (
-      <div className="border border-dashed border-line rounded-[14px] p-8 text-center">
-        <p className="font-semibold">Your list is empty.</p>
+      <div className="bg-surface shadow-card border border-line rounded-2xl p-10 text-center">
+        <p className="font-extrabold text-lg">Your list is empty</p>
         <p className="text-muted mt-1">
           Go to <Link href="/" className="text-blue underline">Programs</Link> and tap “Add to my list” on schools you want to target. Aim for 10 to 15, mixed across Reach, Target and Likely.
         </p>
@@ -130,11 +130,11 @@ export function MyListBoard({ programs }: { programs: Program[] }) {
   const dueCount = rows.filter(({ entry }) => today && entry.followUp && entry.followUp <= today && entry.stage !== "Closed").length;
   const tierCount = (t: Tier) => rows.filter(({ entry }) => entry.tier === t).length;
   const chip = (on: boolean) =>
-    `min-h-11 px-4 rounded-full border-[1.5px] text-sm font-semibold ${on ? "bg-blue border-blue text-white" : "border-line bg-background"}`;
+    `min-h-10 px-4 rounded-lg text-sm font-semibold transition-colors ${on ? "bg-ink text-white dark:bg-white dark:text-ink" : "text-muted hover:text-foreground"}`;
 
   return (
     <div>
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4">
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
         {[
           ["Programs", rows.length],
           ["Reach", tierCount("Reach")],
@@ -142,18 +142,20 @@ export function MyListBoard({ programs }: { programs: Program[] }) {
           ["Likely", tierCount("Likely")],
           ["Follow-ups due", dueCount],
         ].map(([label, n]) => (
-          <div key={label} className="bg-card border border-line rounded-[12px] px-3 py-2">
-            <div className="text-[13px] text-muted">{label}</div>
-            <div className={`text-2xl font-extrabold ${label === "Follow-ups due" && Number(n) > 0 ? "text-amber-700" : ""}`}>{n}</div>
+          <div key={label} className="bg-surface shadow-card border border-line rounded-2xl px-4 py-3">
+            <div className={`text-3xl font-extrabold tabular-nums ${label === "Follow-ups due" && Number(n) > 0 ? "text-amber-600" : ""}`}>{n}</div>
+            <div className="text-[13px] text-muted font-semibold">{label}</div>
           </div>
         ))}
       </div>
 
       <div className="flex flex-wrap gap-2 items-center mb-4">
-        <button className={chip(view === "board")} aria-pressed={view === "board"} onClick={() => setView("board")}>Board</button>
-        <button className={chip(view === "list")} aria-pressed={view === "list"} onClick={() => setView("list")}>List</button>
+        <div className="flex p-1 rounded-xl bg-surface border border-line" role="group" aria-label="View">
+          <button className={chip(view === "board")} aria-pressed={view === "board"} onClick={() => setView("board")}>Board</button>
+          <button className={chip(view === "list")} aria-pressed={view === "list"} onClick={() => setView("list")}>List</button>
+        </div>
         <button
-          className={chip(false)}
+          className="min-h-11 px-4 rounded-xl border border-line bg-surface text-sm font-bold hover:border-blue/50"
           onClick={async () => {
             try {
               await navigator.clipboard.writeText(toCsv(rows));
@@ -175,16 +177,20 @@ export function MyListBoard({ programs }: { programs: Program[] }) {
           ))}
         </ul>
       ) : (
-        <div className="flex gap-3 overflow-x-auto pb-3 snap-x">
+        <div className="flex gap-3 overflow-x-auto pb-3 snap-x items-start">
           {STAGES.map((stage) => {
             const col = rows.filter(({ entry }) => entry.stage === stage);
             return (
-              <section key={stage} className="snap-start shrink-0 w-[300px]">
-                <h2 className="font-extrabold mb-2 flex justify-between">
-                  {stage} <span className="text-muted font-semibold">{col.length}</span>
+              <section key={stage} className="snap-start shrink-0 w-[300px] rounded-2xl bg-ink/[0.03] dark:bg-white/[0.03] border border-line p-2.5">
+                <h2 className="font-extrabold text-sm px-1.5 py-1 mb-2 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2">
+                    <span className={`size-2 rounded-full ${stage === "Offer" ? "bg-emerald-500" : stage === "Closed" ? "bg-slate-400" : stage === "Saved" ? "bg-slate-300" : "bg-blue"}`} aria-hidden="true" />
+                    {stage}
+                  </span>
+                  <span className="text-muted font-bold text-[12px] bg-surface border border-line rounded-full px-2 py-0.5">{col.length}</span>
                 </h2>
                 {col.length === 0 ? (
-                  <p className="text-[13px] text-muted border border-dashed border-line rounded-[12px] p-3">Nothing here yet.</p>
+                  <p className="text-[13px] text-muted border border-dashed border-line rounded-xl p-4 text-center">Nothing here yet</p>
                 ) : (
                   <ul className="space-y-3">
                     {col.map(({ entry, program }) => (

@@ -1,18 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f6f7f9;
+  --surface: #ffffff;
   --foreground: #111111;
   --muted: #5b6170;
-  --line: #e6e7eb;
-  --card: #fafafa;
+  --line: #e3e5ea;
+  --card: #ffffff;
   --blue: #2563eb;
   --blue-soft: #eaf0ff;
+  --ink: #111111;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0b0b0c;
+    --surface: #131417;
     --foreground: #f2f2f2;
     --muted: #a3a8b3;
     --line: #26282d;
@@ -23,16 +26,32 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-card: var(--card);
   --color-blue: var(--blue);
   --color-blue-soft: var(--blue-soft);
+  --color-ink: var(--ink);
   --font-sans: var(--font-manrope);
+  --shadow-card: 0 1px 2px rgb(17 17 17 / 0.04), 0 4px 16px -6px rgb(17 17 17 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(17 17 17 / 0.06), 0 12px 28px -10px rgb(37 99 235 / 0.25);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #2563eb;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

@@ -8,12 +8,18 @@ export default async function MyListPage() {
   const programs = await getPrograms();
   return (
     <>
-      <h1 className="text-[clamp(28px,4vw,40px)] leading-[1.05] font-extrabold text-balance">My list</h1>
-      <p className="text-muted mt-2 mb-5 max-w-[70ch]">
-        Your target schools and where each one stands. Saved only in this browser on this device; nothing about you is
-        sent to VarsityOffer.
-      </p>
-      <MyListBoard programs={programs} />
+      <section className="bg-ink text-white">
+        <div className="max-w-[1240px] mx-auto px-[max(4vw,16px)] pt-10 pb-20">
+          <h1 className="text-[clamp(30px,4.5vw,48px)] leading-[1.05] font-extrabold tracking-[-0.02em]">My list</h1>
+          <p className="text-white/70 mt-3 max-w-[60ch]">
+            Your target schools and where each one stands. Saved only in this browser on this device. Nothing about you is
+            sent to VarsityOffer.
+          </p>
+        </div>
+      </section>
+      <div className="max-w-[1240px] mx-auto px-[max(4vw,16px)] -mt-12">
+        <MyListBoard programs={programs} />
+      </div>
     </>
   );
 }

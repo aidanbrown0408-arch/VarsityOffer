@@ -1,44 +1,49 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { Manrope } from "next/font/google";
+import { Wordmark } from "@/components/Logo";
+import { NavFallback, NavLinks } from "@/components/NavLinks";
 import "./globals.css";
 
-const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], weight: ["400", "600", "800"] });
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
 
 export const metadata: Metadata = {
-  title: "VarsityOffer",
+  title: "VarsityOffer · Find the right programs. Reach the right coaches.",
   description: "Find the right programs. Reach the right coaches. Own your recruiting.",
 };
 
-function Mark() {
-  return (
-    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-      <rect x="1" y="1" width="11" height="11" rx="2" fill="#fff" />
-      <rect x="14" y="1" width="11" height="11" rx="2" fill="#fff" />
-      <rect x="1" y="14" width="11" height="11" rx="2" fill="#fff" />
-      <rect x="14.75" y="14.75" width="9.5" height="9.5" rx="2" fill="none" stroke="#2563EB" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} h-full antialiased`}>
+    <html lang="en" className={`${manrope.variable} h-full`}>
       <body className="min-h-full flex flex-col font-sans">
-        <header className="bg-[#111111] text-white px-[max(5vw,16px)] py-3 flex flex-wrap items-center justify-between gap-3">
-          <Link href="/" className="inline-flex items-center gap-2.5 font-extrabold text-lg min-h-11">
-            <Mark />
-            VarsityOffer
-          </Link>
-          <nav className="flex gap-1 text-sm font-semibold">
-            <Link href="/" className="px-3 py-2.5 rounded-lg hover:bg-white/10">Programs</Link>
-            <Link href="/my-list" className="px-3 py-2.5 rounded-lg hover:bg-white/10">My list</Link>
-          </nav>
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:text-ink focus:px-3 focus:py-2 focus:rounded-lg">
+          Skip to content
+        </a>
+        <header className="sticky top-0 z-40 bg-ink/95 backdrop-blur text-white border-b border-white/10">
+          <div className="max-w-[1240px] mx-auto px-[max(4vw,16px)] h-16 flex items-center justify-between gap-3">
+            <Link href="/" className="min-h-11 inline-flex items-center" aria-label="VarsityOffer home">
+              <Wordmark />
+            </Link>
+            <Suspense fallback={<NavFallback />}>
+              <NavLinks />
+            </Suspense>
+          </div>
         </header>
-        <main className="flex-1 w-full max-w-[1240px] mx-auto px-[max(5vw,16px)] py-6">{children}</main>
-        <footer className="text-muted text-[13px] px-[max(5vw,16px)] py-6 max-w-[1240px] mx-auto w-full">
-          Coach contacts come from each program&apos;s official athletics site and are shown with the date they were last
-          checked. Re-open the source link before emailing. Personal email addresses are never stored.
+        <main id="main" className="flex-1 w-full">{children}</main>
+        <footer className="bg-ink text-white/70 mt-16">
+          <div className="max-w-[1240px] mx-auto px-[max(4vw,16px)] py-10 grid gap-6 sm:grid-cols-[1fr_auto] items-start">
+            <div>
+              <div className="text-white"><Wordmark /></div>
+              <p className="mt-3 text-sm max-w-[56ch]">
+                Find the right programs. Reach the right coaches. Own your recruiting.
+              </p>
+            </div>
+            <p className="text-[13px] max-w-[52ch] sm:text-right">
+              Coach contacts come from each program&apos;s official athletics site and show the date they were last
+              checked. Always re-open the source before emailing. Personal email addresses are never stored.
+            </p>
+          </div>
         </footer>
       </body>
     </html>
