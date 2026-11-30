@@ -25,11 +25,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${manrope.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
-        <header className="bg-[#111111] text-white px-[max(5vw,16px)] py-4">
-          <Link href="/" className="inline-flex items-center gap-2.5 font-extrabold text-lg">
+        <header className="bg-[#111111] text-white px-[max(5vw,16px)] py-3 flex flex-wrap items-center justify-between gap-3">
+          <Link href="/" className="inline-flex items-center gap-2.5 font-extrabold text-lg min-h-11">
             <Mark />
             VarsityOffer
           </Link>
+          <nav className="flex gap-1 text-sm font-semibold">
+            <Link href="/" className="px-3 py-2.5 rounded-lg hover:bg-white/10">Programs</Link>
+            <Link href="/my-list" className="px-3 py-2.5 rounded-lg hover:bg-white/10">My list</Link>
+          </nav>
         </header>
         <main className="flex-1 w-full max-w-[1240px] mx-auto px-[max(5vw,16px)] py-6">{children}</main>
         <footer className="text-muted text-[13px] px-[max(5vw,16px)] py-6 max-w-[1240px] mx-auto w-full">

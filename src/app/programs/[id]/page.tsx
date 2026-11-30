@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { FreshnessBadge } from "@/components/FreshnessBadge";
+import { ListButton } from "@/components/ListButton";
 import { getProgram, getPrograms } from "@/lib/data";
 
 export async function generateStaticParams() {
@@ -45,6 +46,7 @@ export default async function ProgramPage(props: PageProps<"/programs/[id]">) {
         )}
         <FreshnessBadge lastChecked={p.lastChecked} verifiedBy={p.verifiedBy} />
       </div>
+      <ListButton programId={p.id} />
 
       <h2 className="text-xl font-extrabold mt-6 mb-2">Coaching staff</h2>
       <div className="overflow-x-auto">

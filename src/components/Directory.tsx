@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Program } from "@/lib/types";
 import { FreshnessBadge } from "./FreshnessBadge";
+import { ListButton } from "./ListButton";
 
 type Filter = "all" | "D1" | "D2";
 
@@ -79,12 +80,12 @@ export function Directory({ programs }: { programs: Program[] }) {
           {list.map((p) => {
             const contact = p.coaches.find((c) => c.isRecruitingContact && c.email) ?? p.coaches.find((c) => c.email);
             return (
-              <Link
-                key={p.id}
-                href={`/programs/${p.id}`}
-                className="block bg-card border border-line rounded-[14px] p-4 hover:border-blue focus-visible:outline-3 focus-visible:outline-blue"
-              >
-                <h2 className="text-xl font-extrabold leading-tight">{p.school}</h2>
+              <article key={p.id} className="relative bg-card border border-line rounded-[14px] p-4 hover:border-blue flex flex-col">
+                <h2 className="text-xl font-extrabold leading-tight">
+                  <Link href={`/programs/${p.id}`} className="after:absolute after:inset-0 focus-visible:outline-3 focus-visible:outline-blue">
+                    {p.school}
+                  </Link>
+                </h2>
                 <p className="text-muted text-sm">
                   {p.city}, {p.state} · {p.conference}
                 </p>
@@ -111,7 +112,10 @@ export function Directory({ programs }: { programs: Program[] }) {
                   {p.coaches.length} staff · {p.coaches.filter((c) => c.email).length} with email
                   {p.staffChanges.length ? " · recent staff change" : ""}
                 </p>
-              </Link>
+                <div className="relative z-10 mt-3">
+                  <ListButton programId={p.id} compact />
+                </div>
+              </article>
             );
           })}
         </div>
