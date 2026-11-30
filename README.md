@@ -42,3 +42,7 @@ Automated collection (blocked on a legal review of site terms), rosters (needs a
 - `src/app/programs/[id]/page.tsx`: program detail (staff, how to reach, staff changes)
 - `src/lib/data.ts`: data layer (Supabase or seed fallback)
 - `supabase/`: schema and generated seed
+
+## Deploys
+
+Every push to `main` deploys to production on Vercel (varsityoffer.vercel.app). The site is behind Vercel sign-in.
