@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { freshness } from "@/lib/types";
 
 const dot = { fresh: "bg-emerald-500", check: "bg-amber-500", stale: "bg-red-500", unknown: "bg-slate-400" } as const;
-const labels = { fresh: "Checked", check: "Check soon", stale: "Stale", unknown: "Checked" } as const;
+const labels = { fresh: "Links checked", check: "Links due for check", stale: "Links may be stale", unknown: "Links checked" } as const;
 
 // Today's date is read in the browser only, so prerendered pages never bake in a stale "Verified".
 const noop = () => () => {};
@@ -21,7 +21,7 @@ export function FreshnessBadge({ lastChecked, verifiedBy }: { lastChecked: strin
   return (
     <span
       className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-muted whitespace-nowrap"
-      title={verifiedBy === "human" ? "Confirmed by a person" : "Read from the official page; not yet confirmed by a person"}
+      title={verifiedBy === "human" ? "Confirmed by a person" : "Links and program facts come from official pages"}
     >
       <span className={`size-2 rounded-full ${dot[level]}`} aria-hidden="true" />
       {labels[level]} {fmt(lastChecked)}

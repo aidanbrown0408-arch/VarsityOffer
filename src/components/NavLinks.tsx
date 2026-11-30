@@ -9,10 +9,12 @@ export function NavLinks() {
   const list = useMyList();
   const items = [
     { href: "/", label: "Programs", on: path === "/" || path.startsWith("/programs") },
+    { href: "/email", label: "Email writer", on: path.startsWith("/email") },
+    { href: "/timeline", label: "Timeline", on: path.startsWith("/timeline") },
     { href: "/my-list", label: "My list", on: path.startsWith("/my-list") },
   ];
   return (
-    <nav className="flex gap-1 text-sm font-semibold" aria-label="Main">
+    <nav className="flex gap-1 text-sm font-semibold overflow-x-auto" aria-label="Main">
       {items.map((i) => (
         <Link
           key={i.href}
@@ -34,8 +36,10 @@ export function NavLinks() {
 
 export function NavFallback() {
   return (
-    <nav className="flex gap-1 text-sm font-semibold" aria-label="Main">
+    <nav className="flex gap-1 text-sm font-semibold overflow-x-auto" aria-label="Main">
       <Link href="/" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-white/80">Programs</Link>
+      <Link href="/email" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-white/80">Email writer</Link>
+      <Link href="/timeline" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-white/80">Timeline</Link>
       <Link href="/my-list" className="px-3.5 min-h-10 inline-flex items-center rounded-full text-white/80">My list</Link>
     </nav>
   );

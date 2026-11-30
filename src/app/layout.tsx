@@ -9,8 +9,8 @@ import "./globals.css";
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
 
 export const metadata: Metadata = {
-  title: "VarsityOffer · Find the right programs. Reach the right coaches.",
-  description: "Find the right programs. Reach the right coaches. Own your recruiting.",
+  title: "VarsityOffer · Find the right programs. Write to coaches the right way.",
+  description: "Find the right programs. Write to coaches the right way. Own your recruiting.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -36,12 +36,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div>
               <div className="text-white"><Wordmark /></div>
               <p className="mt-3 text-sm max-w-[56ch]">
-                Find the right programs. Reach the right coaches. Own your recruiting.
+                Find the right programs. Write to coaches the right way. Own your recruiting.
               </p>
             </div>
             <p className="text-[13px] max-w-[52ch] sm:text-right">
-              Coach contacts come from each program&apos;s official athletics site and show the date they were last
-              checked. Always re-open the source before emailing. Personal email addresses are never stored.
+              VarsityOffer links to each school&apos;s official athletics site and does not keep a coach contact
+              list. Your list and drafts stay on your device. Not affiliated with the NCAA or any school.
             </p>
           </div>
         </footer>

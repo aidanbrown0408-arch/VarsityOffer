@@ -3,14 +3,14 @@ import { getPrograms } from "@/lib/data";
 
 export default async function Home() {
   const programs = await getPrograms();
-  const coaches = programs.reduce((n, p) => n + p.coaches.length, 0);
-  const changes = programs.reduce((n, p) => n + p.staffChanges.length, 0);
+  const questionnaires = programs.filter((p) => p.questionnaireUrl).length;
+  const camps = programs.filter((p) => p.campUrl).length;
   const states = new Set(programs.map((p) => p.state)).size;
   const stats = [
     [programs.length, "programs"],
-    [coaches, "coaching staff"],
     [states, "states"],
-    [changes, "staff changes tracked"],
+    [questionnaires, "recruiting questionnaires"],
+    [camps, "camp pages"],
   ] as const;
 
   return (
@@ -25,11 +25,11 @@ export default async function Home() {
             <h1 className="mt-5 text-[clamp(34px,4.8vw,58px)] leading-[1.02] font-extrabold tracking-[-0.025em] text-balance">
               Find the right programs.
               <br />
-              Reach the right coaches.
+              Write to coaches the right way.
             </h1>
             <p className="mt-5 text-white/70 text-[17px] max-w-[52ch]">
-              Every coach contact comes from the program&apos;s official athletics site, with the date it was last checked.
-              Build your target list and track every conversation in one place.
+              Search programs, go straight to each school&apos;s official staff page, write a strong personal email,
+              and track every school on your list in one place.
             </p>
           </div>
           <dl className="grid grid-cols-2 gap-px bg-white/10 rounded-2xl overflow-hidden border border-white/10">

@@ -11,16 +11,11 @@ const todayISO = () => new Date().toISOString().slice(0, 10);
 const field =
   "mt-1 min-h-11 w-full rounded-xl border border-line bg-background px-3 text-base font-medium focus-visible:outline-2 focus-visible:outline-blue";
 
-function bestContact(p: Program) {
-  return p.coaches.find((c) => c.isRecruitingContact && c.email) ?? p.coaches.find((c) => c.email) ?? null;
-}
-
 function toCsv(rows: { entry: ListEntry; program: Program }[]) {
   const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
-  const head = ["School", "Division", "Conference", "State", "Tier", "Stage", "Coach", "Role", "Email", "Follow-up", "Notes", "Source"];
+  const head = ["School", "Division", "Conference", "State", "Tier", "Stage", "Coach", "Coach email", "Follow-up", "Notes", "Source"];
   const body = rows.map(({ entry, program }) => {
-    const c = bestContact(program);
-    return [program.school, program.division, program.conference, program.state, entry.tier ?? "", entry.stage, c?.name ?? "", c?.role ?? "", c?.email ?? "", entry.followUp ?? "", entry.notes, program.staffPageUrl]
+    return [program.school, program.division, program.conference, program.state, entry.tier ?? "", entry.stage, entry.coachName ?? "", entry.coachEmail ?? "", entry.followUp ?? "", entry.notes, program.staffPageUrl]
       .map((v) => esc(String(v)))
       .join(",");
   });
@@ -28,7 +23,6 @@ function toCsv(rows: { entry: ListEntry; program: Program }[]) {
 }
 
 function Card({ entry, program, today }: { entry: ListEntry; program: Program; today: string | null }) {
-  const c = bestContact(program);
   const due = !!(today && entry.followUp && entry.followUp <= today && entry.stage !== "Closed");
   const id = program.id;
   return (
@@ -52,20 +46,40 @@ function Card({ entry, program, today }: { entry: ListEntry; program: Program; t
         </button>
       </div>
 
-      <p className="text-sm mt-2 break-all">
-        {c ? (
-          <>
-            <span className="font-semibold">{c.name}</span> <span className="text-muted">· {c.role}</span>
-            <br />
-            {c.email}
-          </>
-        ) : (
-          <span className="text-muted italic">
-            No coach email published.{" "}
-            {program.questionnaireUrl ? <a className="text-blue underline" href={program.questionnaireUrl}>Questionnaire</a> : null}
-          </span>
+      <div className="grid grid-cols-2 gap-2 mt-3">
+        <label className="text-[12px] font-bold text-muted uppercase tracking-wide">
+          Coach
+          <input
+            className={field}
+            defaultValue={entry.coachName ?? ""}
+            placeholder="From staff page"
+            onBlur={(e) => e.target.value !== (entry.coachName ?? "") && myList.update(id, { coachName: e.target.value.trim() })}
+          />
+        </label>
+        <label className="text-[12px] font-bold text-muted uppercase tracking-wide">
+          Coach email
+          <input
+            type="email"
+            className={field}
+            defaultValue={entry.coachEmail ?? ""}
+            placeholder="name@school.edu"
+            onBlur={(e) => e.target.value !== (entry.coachEmail ?? "") && myList.update(id, { coachEmail: e.target.value.trim() })}
+          />
+        </label>
+      </div>
+      <div className="flex flex-wrap gap-x-4 text-[13px] font-semibold mt-1">
+        <a className="text-blue underline min-h-9 inline-flex items-center" href={program.staffPageUrl} target="_blank" rel="noopener noreferrer">
+          Staff page ↗
+        </a>
+        {program.questionnaireUrl && (
+          <a className="text-blue underline min-h-9 inline-flex items-center" href={program.questionnaireUrl} target="_blank" rel="noopener noreferrer">
+            Questionnaire ↗
+          </a>
         )}
-      </p>
+        <Link className="text-blue underline min-h-9 inline-flex items-center" href={`/email?school=${id}`}>
+          Write email
+        </Link>
+      </div>
 
       <div className="grid grid-cols-2 gap-2 mt-3">
         <label className="text-[12px] font-bold text-muted uppercase tracking-wide">

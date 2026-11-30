@@ -2,26 +2,15 @@ import "server-only";
 import { cacheLife } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import seed from "@/data/seed.json";
-import type { Coach, Program } from "./types";
+import type { Program } from "./types";
 
 // Reads from Supabase when NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are set.
 // Otherwise falls back to the bundled hand-collected seed so the app runs with zero setup.
+// Low-risk model: we store public program facts and links to official pages only. No coach names, emails or phones.
 
 type SeedProgram = (typeof seed.programs)[number];
 
 function fromSeed(p: SeedProgram): Program {
-  const coaches: Coach[] = p.coaches.map(([name, role, rawEmail, phone]) => {
-    const email = rawEmail && rawEmail.includes("@") ? rawEmail.split(" ")[0] : null;
-    return {
-      name,
-      role,
-      email,
-      emailType: !rawEmail ? "not_published" : rawEmail.includes("team inbox") ? "team_inbox" : rawEmail.includes("check") ? "check" : "personal_work",
-      phone: phone || null,
-      isRecruitingContact: /^head coach/i.test(role) || /recruiting/i.test(role),
-    };
-  });
-  const m = p.changes.match(/^(\d{4}-\d{2}-\d{2}): (.*) (https?:\/\/\S+)$/);
   return {
     id: `${p.id}-msoc`,
     school: p.school,
@@ -38,8 +27,6 @@ function fromSeed(p: SeedProgram): Program {
     notes: p.notes || null,
     lastChecked: seed.checked,
     verifiedBy: "machine",
-    coaches,
-    staffChanges: m ? [{ date: m[1], summary: m[2], sourceUrl: m[3] }] : [],
   };
 }
 
@@ -49,7 +36,7 @@ async function fromSupabase(url: string, key: string): Promise<Program[]> {
   const sb = createClient(url, key, { auth: { persistSession: false } });
   const { data, error } = await sb
     .from("programs")
-    .select("*, coaches(*), staff_changes(*)")
+    .select("*")
     .eq("active", true)
     .order("school");
   if (error) throw error;
@@ -69,21 +56,6 @@ async function fromSupabase(url: string, key: string): Promise<Program[]> {
     notes: (r.notes as string) ?? null,
     lastChecked: r.last_checked as string,
     verifiedBy: r.verified_by as "machine" | "human",
-    coaches: ((r.coaches as Row[]) ?? [])
-      .filter((c) => c.active)
-      .map((c) => ({
-        name: c.name as string,
-        role: c.role as string,
-        email: (c.email as string) ?? null,
-        emailType: c.email_type as Coach["emailType"],
-        phone: (c.phone as string) ?? null,
-        isRecruitingContact: c.is_recruiting_contact as boolean,
-      })),
-    staffChanges: ((r.staff_changes as Row[]) ?? []).map((s) => ({
-      date: s.changed_on as string,
-      summary: s.summary as string,
-      sourceUrl: s.source_url as string,
-    })),
   }));
 }
 

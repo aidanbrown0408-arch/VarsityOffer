@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { FreshnessBadge } from "@/components/FreshnessBadge";
 import { ListButton } from "@/components/ListButton";
-import { DivisionPill, Initials, Monogram } from "@/components/ui";
+import { DivisionPill, Monogram } from "@/components/ui";
 import { getProgram, getPrograms } from "@/lib/data";
 
 export async function generateStaticParams() {
@@ -16,13 +16,6 @@ export async function generateMetadata(props: PageProps<"/programs/[id]">): Prom
   const p = await getProgram(id);
   return { title: p ? `${p.school} men's soccer · VarsityOffer` : "VarsityOffer" };
 }
-
-const emailNote = {
-  team_inbox: "Shared team inbox",
-  check: "Unusual address, double-check",
-  personal_work: "",
-  not_published: "",
-} as const;
 
 function ExtLink({ href, label, sub }: { href: string; label: string; sub: string }) {
   return (
@@ -55,7 +48,6 @@ export default async function ProgramPage(props: PageProps<"/programs/[id]">) {
   const { id } = await props.params;
   const p = await getProgram(id);
   if (!p) notFound();
-  const withEmail = p.coaches.filter((c) => c.email).length;
 
   return (
     <article>
@@ -80,8 +72,8 @@ export default async function ProgramPage(props: PageProps<"/programs/[id]">) {
             {[
               [p.record ?? "–", "2026 overall"],
               [p.conferenceRecord ?? "–", "2026 conference"],
-              [String(p.coaches.length), "coaching staff"],
-              [String(withEmail), "with published email"],
+              [p.questionnaireUrl ? "Yes" : "–", "online questionnaire"],
+              [p.campUrl ? "Yes" : "–", "camps listed"],
             ].map(([v, l]) => (
               <div key={l} className="bg-ink px-5 py-4">
                 <dd className="text-2xl font-extrabold tabular-nums">{v}</dd>
@@ -95,41 +87,48 @@ export default async function ProgramPage(props: PageProps<"/programs/[id]">) {
       <div className="max-w-[1240px] mx-auto px-[max(4vw,16px)] mt-8 grid gap-6 lg:grid-cols-[1fr_360px] items-start">
         <section className="bg-surface border border-line rounded-2xl shadow-card overflow-hidden">
           <header className="flex flex-wrap items-center justify-between gap-2 px-5 py-4 border-b border-line">
-            <h2 className="text-lg font-extrabold">Coaching staff</h2>
+            <h2 className="text-lg font-extrabold">How to reach the coaches</h2>
             <FreshnessBadge lastChecked={p.lastChecked} verifiedBy={p.verifiedBy} />
           </header>
-          <ul className="divide-y divide-line">
-            {p.coaches.map((c) => (
-              <li key={c.name} className="px-5 py-4 flex gap-3.5 items-start">
-                <Initials name={c.name} />
-                <div className="min-w-0 flex-1 grid gap-1 sm:grid-cols-[1fr_1.2fr] sm:gap-4">
-                  <div>
-                    <p className="font-bold flex flex-wrap items-center gap-2">
-                      {c.name}
-                      {c.isRecruitingContact && (
-                        <span className="text-[11.5px] font-bold px-2 py-0.5 rounded-full bg-blue text-white">Start here</span>
-                      )}
-                    </p>
-                    <p className="text-sm text-muted">{c.role}</p>
-                  </div>
-                  <div className="text-sm">
-                    {c.email ? (
-                      <p className="font-semibold break-all">{c.email}</p>
-                    ) : (
-                      <p className="text-muted italic">Email not published</p>
-                    )}
-                    {emailNote[c.emailType] && <p className="text-[12.5px] text-amber-700 dark:text-amber-400">{emailNote[c.emailType]}</p>}
-                    {c.phone && <p className="text-muted tabular-nums">{c.phone}</p>}
-                  </div>
+          <ol className="divide-y divide-line">
+            {[
+              {
+                t: "Open the official staff page",
+                d: "Coach names and emails are kept up to date by the school. Look for the head coach or the recruiting coordinator.",
+                a: <a href={p.staffPageUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 px-4 rounded-xl bg-ink text-white dark:bg-white dark:text-ink font-bold text-sm">Open staff page ↗</a>,
+              },
+              {
+                t: p.questionnaireUrl ? "Fill out the recruiting questionnaire" : "Save the coach to your list",
+                d: p.questionnaireUrl
+                  ? "Coaches use it to keep track of interested players. Do it before you email."
+                  : "Add this school to My list and type in the coach you picked. It stays on your device.",
+                a: p.questionnaireUrl ? (
+                  <a href={p.questionnaireUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 px-4 rounded-xl border border-line font-bold text-sm hover:border-blue/50">Open questionnaire ↗</a>
+                ) : (
+                  <ListButton programId={p.id} />
+                ),
+              },
+              {
+                t: "Write a personal email",
+                d: "Our email writer builds a short, specific first email. You copy it and send it from your own email, one coach at a time.",
+                a: <Link href={`/email?school=${p.id}`} className="inline-flex items-center min-h-11 px-4 rounded-xl bg-blue text-white font-bold text-sm">Write email</Link>,
+              },
+            ].map((s, i) => (
+              <li key={s.t} className="px-5 py-5 flex gap-4 items-start">
+                <span aria-hidden="true" className="shrink-0 grid place-items-center size-9 rounded-full bg-blue-soft text-blue font-extrabold">{i + 1}</span>
+                <div className="flex-1 min-w-0">
+                  <p className="font-bold">{s.t}</p>
+                  <p className="text-sm text-muted mt-0.5 max-w-[60ch]">{s.d}</p>
+                  <div className="mt-3">{s.a}</div>
                 </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
 
         <aside className="grid gap-6">
           <section className="bg-surface border border-line rounded-2xl shadow-card p-5">
-            <h2 className="text-lg font-extrabold mb-3">How to reach this program</h2>
+            <h2 className="text-lg font-extrabold mb-3">Official links</h2>
             <div className="grid gap-2.5">
               <ExtLink href={p.staffPageUrl} label="Official staff page" sub={host(p.staffPageUrl)} />
               {p.questionnaireUrl && <ExtLink href={p.questionnaireUrl} label="Recruiting questionnaire" sub={host(p.questionnaireUrl)} />}
@@ -138,25 +137,9 @@ export default async function ProgramPage(props: PageProps<"/programs/[id]">) {
             </div>
           </section>
 
-          {p.staffChanges.length > 0 && (
-            <section className="bg-surface border border-line rounded-2xl shadow-card p-5">
-              <h2 className="text-lg font-extrabold mb-3">Recent staff changes</h2>
-              <ol className="relative border-l-2 border-blue/30 ml-1.5 grid gap-4">
-                {p.staffChanges.map((s) => (
-                  <li key={s.date + s.summary} className="pl-4 relative">
-                    <span className="absolute -left-[7px] top-1.5 size-3 rounded-full bg-blue ring-4 ring-surface" aria-hidden="true" />
-                    <p className="text-[12.5px] font-bold text-blue">{s.date}</p>
-                    <p className="text-sm mt-0.5">{s.summary}</p>
-                    <a className="text-[12.5px] text-muted underline" href={s.sourceUrl} target="_blank" rel="noopener noreferrer">Source</a>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
-
           {p.notes && (
             <section className="rounded-2xl border border-amber-300/60 bg-amber-50 dark:bg-amber-950/30 p-5">
-              <h2 className="font-extrabold text-sm">Data note</h2>
+              <h2 className="font-extrabold text-sm">Note</h2>
               <p className="text-sm mt-1 text-muted">{p.notes}</p>
             </section>
           )}

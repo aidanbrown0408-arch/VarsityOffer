@@ -1,6 +1,6 @@
-# VarsityOffer: coach database (v1)
+# VarsityOffer: program directory (v1)
 
-Searchable NCAA D1/D2 coach database. Men's soccer first, 25 programs, hand-collected from official athletics pages on 2026-11-30.
+Searchable NCAA D1/D2 program directory. Men's soccer first, 25 programs, hand-collected from official athletics pages on 2026-11-30.
 
 Stack (per the Build Plan): Next.js on Vercel, Supabase (Postgres).
 

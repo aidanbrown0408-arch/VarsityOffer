@@ -1,14 +1,3 @@
-export type Coach = {
-  name: string;
-  role: string;
-  email: string | null;
-  emailType: "personal_work" | "team_inbox" | "not_published" | "check";
-  phone: string | null;
-  isRecruitingContact: boolean;
-};
-
-export type StaffChange = { date: string; summary: string; sourceUrl: string };
-
 export type Program = {
   id: string;
   school: string;
@@ -25,8 +14,6 @@ export type Program = {
   notes: string | null;
   lastChecked: string; // YYYY-MM-DD
   verifiedBy: "machine" | "human";
-  coaches: Coach[];
-  staffChanges: StaffChange[];
 };
 
 export type Freshness = "fresh" | "check" | "stale";

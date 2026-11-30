@@ -21,7 +21,6 @@ export function Directory({ programs }: { programs: Program[] }) {
   const [q, setQ] = useState("");
   const [div, setDiv] = useState<Filter>("all");
   const [state, setState] = useState("all");
-  const [emailOnly, setEmailOnly] = useState(false);
   const [sort, setSort] = useState<Sort>("name");
 
   const states = useMemo(() => [...new Set(programs.map((p) => p.state))].sort(), [programs]);
@@ -31,12 +30,11 @@ export function Directory({ programs }: { programs: Program[] }) {
     const out = programs.filter((p) => {
       if (div !== "all" && p.division !== div) return false;
       if (state !== "all" && p.state !== state) return false;
-      if (emailOnly && !p.coaches.some((c) => c.email)) return false;
       if (!t) return true;
-      return [p.school, p.city, p.conference, ...p.coaches.map((c) => `${c.name} ${c.role}`)].join(" ").toLowerCase().includes(t);
+      return [p.school, p.city, p.state, p.conference].join(" ").toLowerCase().includes(t);
     });
     return sort === "record" ? [...out].sort((a, b) => winPct(b.record) - winPct(a.record)) : out;
-  }, [programs, q, div, state, emailOnly, sort]);
+  }, [programs, q, div, state, sort]);
 
   const seg = (on: boolean) =>
     `min-h-10 px-3.5 rounded-lg text-sm font-semibold transition-colors ${on ? "bg-ink text-white dark:bg-white dark:text-ink" : "text-muted hover:text-foreground"}`;
@@ -55,7 +53,7 @@ export function Directory({ programs }: { programs: Program[] }) {
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search school, coach, city or conference"
+            placeholder="Search school, city or conference"
             className="w-full min-h-12 pl-11 pr-4 rounded-xl border border-line bg-background text-base focus-visible:outline-2 focus-visible:outline-blue"
           />
         </label>
@@ -72,10 +70,6 @@ export function Directory({ programs }: { programs: Program[] }) {
             <option key={s} value={s}>{s}</option>
           ))}
         </select>
-        <label className="inline-flex items-center gap-2 min-h-11 px-1 text-sm font-semibold cursor-pointer select-none">
-          <input type="checkbox" checked={emailOnly} onChange={(e) => setEmailOnly(e.target.checked)} className="size-4 accent-blue" />
-          Has coach email
-        </label>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 mt-6 mb-3">
@@ -94,13 +88,11 @@ export function Directory({ programs }: { programs: Program[] }) {
       {list.length === 0 ? (
         <div className="bg-surface border border-dashed border-line rounded-2xl py-16 text-center">
           <p className="font-bold">No programs match.</p>
-          <p className="text-muted mt-1">Try a school, city or coach name, or clear a filter.</p>
+          <p className="text-muted mt-1">Try a school, city or conference, or clear a filter.</p>
         </div>
       ) : (
         <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(min(100%,350px),1fr))]">
           {list.map((p) => {
-            const contact = p.coaches.find((c) => c.isRecruitingContact && c.email) ?? p.coaches.find((c) => c.email);
-            const withEmail = p.coaches.filter((c) => c.email).length;
             return (
               <article
                 key={p.id}
@@ -124,8 +116,8 @@ export function Directory({ programs }: { programs: Program[] }) {
                 <dl className="grid grid-cols-3 gap-2 mt-4 text-center">
                   {[
                     [p.record ?? "–", "2026 record"],
-                    [String(p.coaches.length), "staff"],
-                    [String(withEmail), "with email"],
+                    [p.conferenceRecord ?? "–", "conference"],
+                    [p.questionnaireUrl ? "Yes" : "–", "questionnaire"],
                   ].map(([v, l]) => (
                     <div key={l} className="rounded-xl bg-background py-2">
                       <dd className="font-extrabold tabular-nums">{v}</dd>
@@ -134,26 +126,16 @@ export function Directory({ programs }: { programs: Program[] }) {
                   ))}
                 </dl>
 
-                <div className="mt-4 text-sm min-h-10">
-                  {contact ? (
-                    <p>
-                      <span className="text-muted text-[12px] font-semibold uppercase tracking-wide block">Start with</span>
-                      <span className="font-semibold">{contact.name}</span>
-                      <span className="text-muted"> · {contact.role}</span>
-                    </p>
-                  ) : (
-                    <p className="text-muted">
-                      <span className="text-[12px] font-semibold uppercase tracking-wide block">No coach emails published</span>
-                      {p.questionnaireUrl ? "Use the recruiting questionnaire" : "Use the official staff page"}
-                    </p>
-                  )}
-                </div>
+                <p className="mt-4 text-sm text-muted">
+                  Coach contacts are on the{" "}
+                  <a href={p.staffPageUrl} target="_blank" rel="noopener noreferrer" className="relative z-10 font-semibold text-blue underline underline-offset-2">
+                    official staff page
+                  </a>
+                  {p.campUrl ? " · camps listed" : ""}
+                </p>
 
                 <div className="mt-auto pt-4 border-t border-line flex items-center justify-between gap-2">
-                  <div className="flex flex-col gap-0.5">
-                    <FreshnessBadge lastChecked={p.lastChecked} verifiedBy={p.verifiedBy} />
-                    {p.staffChanges.length > 0 && <span className="text-[12px] font-semibold text-blue">Recent staff change</span>}
-                  </div>
+                  <FreshnessBadge lastChecked={p.lastChecked} verifiedBy={p.verifiedBy} />
                   <div className="relative z-10">
                     <ListButton programId={p.id} compact />
                   </div>

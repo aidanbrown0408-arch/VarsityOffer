@@ -16,6 +16,9 @@ export type ListEntry = {
   stage: Stage;
   followUp: string | null; // YYYY-MM-DD
   notes: string;
+  // Typed in by the athlete from the school's official staff page. Stays on this device.
+  coachName?: string;
+  coachEmail?: string;
   addedAt: string;
   updatedAt: string;
 };
